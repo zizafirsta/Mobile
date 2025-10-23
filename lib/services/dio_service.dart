@@ -6,7 +6,7 @@ class DioService {
     final dio = Dio();
     try {
       final response = await dio.get(
-        'https://dummyjson.com/products',
+        'https://api.escuelajs.co/api/v1/products',
         onReceiveProgress: (received, total) {
           if (total != -1) {
             onProgress(received / total);
@@ -14,7 +14,8 @@ class DioService {
         },
       );
 
-      final List products = response.data['products'];
+      // ✅ Perbaikan di sini
+      final List products = response.data; // langsung ambil list
       return products.map<String>((p) => p['title'].toString()).toList();
     } catch (e) {
       print('❌ Dio Error: $e');
@@ -27,13 +28,15 @@ class DioService {
     final stopwatch = Stopwatch()..start();
     print('🟣 [DIO] Starting request...');
     try {
-      final response = await dio.get('https://dummyjson.com/products');
+      final response = await dio.get('https://api.escuelajs.co/api/v1/products');
       stopwatch.stop();
+
+      // ✅ Perbaikan di sini juga
       print('==============================');
       print('🌐 DIO TEST RESULT');
       print('Status Code : ${response.statusCode}');
       print('Response Time: ${stopwatch.elapsedMilliseconds} ms');
-      print('Data Length  : ${response.data['products']?.length}');
+      print('Data Length  : ${(response.data as List).length}');
       print('==============================');
     } catch (e) {
       stopwatch.stop();
